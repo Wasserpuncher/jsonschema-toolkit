@@ -71,7 +71,7 @@ class SchemaValidator:
                 valid = False
         
         # Number validations
-        if isinstance(data, (int, float)):
+        if isinstance(data, (int, float)) and not isinstance(data, bool):
             if "minimum" in schema and data < schema["minimum"]:
                 self.errors.append(f"{path}: Value {data} is less than minimum {schema['minimum']}")
                 valid = False
@@ -140,6 +140,8 @@ class SchemaValidator:
             "null": type(None)
         }
         
+        if isinstance(data, bool) and expected_type in ("integer", "number"):
+            return False
         if expected_type in type_map:
             return isinstance(data, type_map[expected_type])
         return False
